@@ -17,7 +17,18 @@
     <a class="brand" href="index.html" aria-label="NMO Records, inicio"><img src="assets/nmo-records.svg" alt="NMO Records"></a>
     <button class="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion"><span class="menu-line"></span><span class="menu-line"></span><span class="menu-line"></span></button>
     <nav id="navegacion" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="asesoria.html">Asesoría</a><a href="artistas.html">Artistas</a></nav>
-    <a class="top-link" href="https://wa.link/wc1zt5" target="_blank" rel="noopener noreferrer">HABLEMOS <span>↗</span></a>
+    <div class="language-switcher">
+      <button class="language-toggle" type="button" aria-label="Cambiar idioma" aria-expanded="false" aria-controls="language-menu">
+        <svg class="globe-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
+        <span class="language-current">ES</span>
+        <svg class="language-caret" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg>
+      </button>
+      <div class="language-menu" id="language-menu" role="radiogroup" aria-label="Idioma de la página" hidden>
+        <button type="button" role="radio" data-language="es" lang="es">Español</button>
+        <button type="button" role="radio" data-language="pt" lang="pt">Português</button>
+        <button type="button" role="radio" data-language="en" lang="en">English</button>
+      </div>
+    </div><a class="top-link contact-link" href="index.html#contacto" data-i18n-label="contact">Contacto <span aria-hidden="true">↘</span></a>
   </header>
   <main class="legal-page">
     <p class="eyebrow">TECNOLOGÍAS DEL SITIO</p>
@@ -40,6 +51,7 @@
     </div>
   </main>
   <footer><a class="brand" href="index.html" aria-label="NMO Records, inicio"><img src="assets/nmo-records.svg" alt="NMO Records"></a><span>ASESORÍA Y SEGUIMIENTO MUSICAL</span><a href="index.html#inicio">VOLVER AL INICIO ↑</a><small>© <span id="year"></span> NMO Records</small><nav class="legal-footer-links" aria-label="Información legal"><a href="privacidad.html">PRIVACIDAD</a><a href="cookies.html" aria-current="page">COOKIES</a><a href="alcance-asesoria.html">ALCANCE DE LA ASESORÍA</a></nav></footer>
+  <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

@@ -6,22 +6,30 @@ if (year) year.textContent = new Date().getFullYear();
 // El menú solo se expande en pantallas pequeñas y se cierra al elegir una ruta.
 const topbar = document.querySelector(".topbar");
 const menuButton = document.querySelector(".menu");
+const contactLink = document.querySelector(".contact-link");
+if (contactLink && document.querySelector("#contacto")) contactLink.setAttribute("href", "#contacto");
 if (topbar && menuButton) {
+  const menuLabel = (open) => {
+    const labels = window.NMOI18n?.ui();
+    return open ? (labels?.close || "Cerrar menú") : (labels?.open || "Abrir menú");
+  };
+  const syncMenuLabel = () => menuButton.setAttribute("aria-label", menuLabel(topbar.classList.contains("nav-open")));
   menuButton.addEventListener("click", () => {
     const isOpen = topbar.classList.toggle("nav-open");
     menuButton.classList.toggle("is-open", isOpen);
     menuButton.setAttribute("aria-expanded", String(isOpen));
-    menuButton.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
+    syncMenuLabel();
   });
   const closeMenu = () => {
     topbar.classList.remove("nav-open");
     menuButton.classList.remove("is-open");
     menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Abrir menú");
+    syncMenuLabel();
   };
   topbar.querySelectorAll("nav a").forEach((link) => {
     link.addEventListener("click", closeMenu);
   });
+  contactLink?.addEventListener("click", closeMenu);
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && topbar.classList.contains("nav-open")) {
       closeMenu();
@@ -31,6 +39,7 @@ if (topbar && menuButton) {
   document.addEventListener("click", (event) => {
     if (!topbar.contains(event.target) && topbar.classList.contains("nav-open")) closeMenu();
   });
+  window.addEventListener("nmo:languagechange", syncMenuLabel);
 }
 
 // Revela cada bloque al entrar en pantalla una sola vez; sin bucles de scroll.
@@ -63,6 +72,7 @@ if (player) {
   const likeButton = player.querySelector(".like-button");
   const canvas = player.querySelector("#visualizador");
   const context = canvas.getContext("2d");
+  const playerLabels = () => window.NMOI18n?.ui() || { playing:"SONANDO AHORA", ready:"LISTO PARA ESCUCHAR", play:"Reproducir canción", pause:"Pausar canción", mute:"Silenciar audio", unmute:"Activar sonido", like:"Marcar canción como favorita", unlike:"Quitar de favoritos", failed:"NO SE PUDO ABRIR EL AUDIO", error:"NO SE PUDO CARGAR EL AUDIO" };
   let audioContext;
   let analyser;
   let source;
@@ -135,10 +145,11 @@ if (player) {
 
   function updatePlayingState() {
     const playing = !audio.paused;
+    const labels = playerLabels();
     player.classList.toggle("is-playing", playing);
-    playButton.setAttribute("aria-label", playing ? "Pausar canción" : "Reproducir canción");
-    playButton.title = playing ? "Pausar" : "Reproducir";
-    status.textContent = playing ? "SONANDO AHORA" : "LISTO PARA ESCUCHAR";
+    playButton.setAttribute("aria-label", playing ? labels.pause : labels.play);
+    playButton.title = playing ? labels.pause : labels.play;
+    status.textContent = playing ? labels.playing : labels.ready;
   }
 
   function updateProgress() {
@@ -160,7 +171,7 @@ if (player) {
       if (audioContext?.state === "suspended") await audioContext.resume();
       await audio.play();
     } catch {
-      status.textContent = "NO SE PUDO ABRIR EL AUDIO";
+      status.textContent = playerLabels().failed;
     }
   });
 
@@ -182,7 +193,7 @@ if (player) {
   audio.addEventListener("loadedmetadata", () => { duration.textContent = formatTime(audio.duration); });
   audio.addEventListener("durationchange", () => { duration.textContent = formatTime(audio.duration); });
   audio.addEventListener("timeupdate", updateProgress);
-  audio.addEventListener("error", () => { status.textContent = "NO SE PUDO CARGAR EL AUDIO"; });
+  audio.addEventListener("error", () => { status.textContent = playerLabels().error; });
   seekBar.addEventListener("input", () => {
     if (Number.isFinite(audio.duration)) audio.currentTime = (Number(seekBar.value) / 1000) * audio.duration;
   });
@@ -193,17 +204,22 @@ if (player) {
   volumeBar.addEventListener("input", () => {
     audio.volume = Number(volumeBar.value);
     audio.muted = audio.volume === 0;
-    muteButton.textContent = audio.muted ? "◖×" : "◖))";
+    muteButton.classList.toggle("is-muted", audio.muted);
+    muteButton.setAttribute("aria-label", audio.muted ? playerLabels().unmute : playerLabels().mute);
   });
   muteButton.addEventListener("click", () => {
     audio.muted = !audio.muted;
-    muteButton.textContent = audio.muted ? "◖×" : "◖))";
-    muteButton.setAttribute("aria-label", audio.muted ? "Activar sonido" : "Silenciar audio");
+    muteButton.classList.toggle("is-muted", audio.muted);
+    muteButton.setAttribute("aria-label", audio.muted ? playerLabels().unmute : playerLabels().mute);
   });
   likeButton.addEventListener("click", () => {
     const liked = likeButton.classList.toggle("is-liked");
-    likeButton.textContent = liked ? "♥" : "♡";
-    likeButton.setAttribute("aria-label", liked ? "Quitar de favoritos" : "Marcar canción como favorita");
+    likeButton.setAttribute("aria-label", liked ? playerLabels().unlike : playerLabels().like);
+  });
+  window.addEventListener("nmo:languagechange", () => {
+    updatePlayingState();
+    muteButton.setAttribute("aria-label", audio.muted ? playerLabels().unmute : playerLabels().mute);
+    likeButton.setAttribute("aria-label", likeButton.classList.contains("is-liked") ? playerLabels().unlike : playerLabels().like);
   });
   window.addEventListener("resize", drawWaveform, { passive: true });
   drawWaveform();
