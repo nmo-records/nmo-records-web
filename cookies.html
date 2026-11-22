@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b0d">
+  <meta name="theme-color" content="#f2ead6">
+  <script>try { if (localStorage.getItem("nmo-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}</script>
   <meta name="description" content="Información sobre cookies y tecnologías similares en la web de NMO Records.">
   <title>Cookies — NMO Records</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/png" href="assets/nmo-records_web2.png">
 </head>
@@ -16,8 +17,7 @@
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="NMO Records, inicio"><img src="assets/nmo-records.svg" alt="NMO Records"></a>
     <button class="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion"><span class="menu-line"></span><span class="menu-line"></span><span class="menu-line"></span></button>
-    <nav id="navegacion" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="asesoria.html">Asesoría</a><a href="artistas.html">Artistas</a></nav>
-    <div class="language-switcher">
+    <nav id="navegacion" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="asesoria.html">Asesoría</a><a href="artistas.html">Artistas</a><a class="contact-link" href="index.html#contacto" data-i18n-label="contact">Contacto</a></nav><div class="language-switcher">
       <button class="language-toggle" type="button" aria-label="Cambiar idioma" aria-expanded="false" aria-controls="language-menu">
         <svg class="globe-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
         <span class="language-current">ES</span>
@@ -28,7 +28,7 @@
         <button type="button" role="radio" data-language="pt" lang="pt">Português</button>
         <button type="button" role="radio" data-language="en" lang="en">English</button>
       </div>
-    </div><a class="top-link contact-link" href="index.html#contacto" data-i18n-label="contact">Contacto <span aria-hidden="true">↘</span></a>
+    </div><div class="theme-switcher"><button class="theme-toggle" type="button" aria-label="Color" aria-expanded="false" aria-controls="theme-menu"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span class="theme-current">Light</span><svg class="theme-caret" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg></button><div class="theme-menu" id="theme-menu" role="radiogroup" aria-label="Color" hidden><button type="button" role="radio" data-theme-choice="light">Light</button><button type="button" role="radio" data-theme-choice="dark">Dark</button></div></div>
   </header>
   <main class="legal-page">
     <p class="eyebrow">TECNOLOGÍAS DEL SITIO</p>
@@ -50,7 +50,7 @@
       <p>Más detalles sobre el tratamiento de datos están en el <a href="privacidad.html">aviso de privacidad</a>.</p>
     </div>
   </main>
-  <footer><a class="brand" href="index.html" aria-label="NMO Records, inicio"><img src="assets/nmo-records.svg" alt="NMO Records"></a><span>ASESORÍA Y SEGUIMIENTO MUSICAL</span><a href="index.html#inicio">VOLVER AL INICIO ↑</a><small>© <span id="year"></span> NMO Records</small><nav class="legal-footer-links" aria-label="Información legal"><a href="privacidad.html">PRIVACIDAD</a><a href="cookies.html" aria-current="page">COOKIES</a><a href="alcance-asesoria.html">ALCANCE DE LA ASESORÍA</a></nav></footer>
+  <footer><a class="brand" href="index.html" aria-label="NMO Records, inicio"><img src="assets/nmo-records.svg" alt="NMO Records"></a><div class="footer-center"><nav class="footer-main-links" aria-label="Navegación del sitio"><a href="index.html">Inicio</a><a href="asesoria.html">Asesoría</a><a href="artistas.html">Artistas</a></nav><nav class="footer-social-links" aria-label="Redes sociales"><a href="https://www.instagram.com/nikonimusicoficial/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="https://cdn.simpleicons.org/instagram/171411" alt="" loading="lazy" decoding="async"></a><a href="https://wa.link/wc1zt5" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="https://cdn.simpleicons.org/whatsapp/171411" alt="" loading="lazy" decoding="async"></a><a href="https://www.tiktok.com/@nmo.records" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/171411" alt="" loading="lazy" decoding="async"></a></nav></div><a class="footer-top-link" href="index.html#inicio">VOLVER ARRIBA ↑</a><div class="footer-meta"><small>© <span id="year"></span> NMO Records</small><nav class="legal-footer-links" aria-label="Información legal"><a href="privacidad.html">PRIVACIDAD</a><a href="cookies.html" aria-current="page">COOKIES</a><a href="alcance-asesoria.html">ALCANCE DE LA ASESORÍA</a></nav></div></footer>
   <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
 </body>

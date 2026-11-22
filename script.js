@@ -8,6 +8,73 @@ const topbar = document.querySelector(".topbar");
 const menuButton = document.querySelector(".menu");
 const contactLink = document.querySelector(".contact-link");
 if (contactLink && document.querySelector("#contacto")) contactLink.setAttribute("href", "#contacto");
+
+// El tema elegido queda guardado y se comparte entre todas las páginas.
+const themeSwitchers = document.querySelectorAll(".theme-switcher");
+if (themeSwitchers.length) {
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const themeLanguage = () => window.NMOI18n?.ui() || { changeTheme: "Cambiar modo de color", color: "Color", light: "Light", dark: "Dark" };
+  const applyTheme = (theme, save = true) => {
+    const selectedTheme = theme === "dark" ? "dark" : "light";
+    document.documentElement.dataset.theme = selectedTheme;
+    if (save) {
+      try { localStorage.setItem("nmo-theme", selectedTheme); } catch {}
+    }
+    const labels = themeLanguage();
+    document.querySelectorAll(".theme-current").forEach((label) => {
+      label.textContent = selectedTheme === "dark" ? labels.dark : labels.light;
+    });
+    document.querySelectorAll("[data-theme-choice]").forEach((option) => {
+      const checked = option.dataset.themeChoice === selectedTheme;
+      option.setAttribute("aria-checked", String(checked));
+      option.classList.toggle("is-selected", checked);
+    });
+    document.querySelectorAll(".theme-toggle").forEach((toggle) => {
+      toggle.setAttribute("aria-label", labels.changeTheme);
+    });
+    document.querySelectorAll(".theme-menu").forEach((menu) => {
+      menu.setAttribute("aria-label", labels.color);
+    });
+    if (themeMeta) themeMeta.content = selectedTheme === "dark" ? "#191a19" : "#f2ead6";
+  };
+
+  themeSwitchers.forEach((switcher) => {
+    const toggle = switcher.querySelector(".theme-toggle");
+    const menu = switcher.querySelector(".theme-menu");
+    let closeTimer;
+    const closeMenu = () => {
+      switcher.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      menu.classList.remove("is-visible");
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => { menu.hidden = true; }, 220);
+    };
+    toggle.addEventListener("click", () => {
+      if (toggle.getAttribute("aria-expanded") === "true") { closeMenu(); return; }
+      clearTimeout(closeTimer);
+      menu.hidden = false;
+      requestAnimationFrame(() => menu.classList.add("is-visible"));
+      switcher.classList.add("is-open");
+      toggle.setAttribute("aria-expanded", "true");
+    });
+    menu.querySelectorAll("[data-theme-choice]").forEach((option) => {
+      option.addEventListener("click", () => {
+        applyTheme(option.dataset.themeChoice);
+        closeMenu();
+      });
+    });
+    document.addEventListener("click", (event) => {
+      if (!switcher.contains(event.target) && !menu.hidden) closeMenu();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.hidden) { closeMenu(); toggle.focus(); }
+    });
+  });
+
+  applyTheme(document.documentElement.dataset.theme, false);
+  window.addEventListener("nmo:languagechange", () => applyTheme(document.documentElement.dataset.theme, false));
+}
+
 if (topbar && menuButton) {
   const menuLabel = (open) => {
     const labels = window.NMOI18n?.ui();
@@ -107,11 +174,7 @@ if (player) {
         : 0.12 + Math.abs(Math.sin(index * 0.42)) * 0.2;
       const amplitude = playing ? 5 + sample * height * 0.42 : 5 + sample * 25;
       const x = index * (barWidth + gap);
-      const gradient = context.createLinearGradient(0, center - amplitude, 0, center + amplitude);
-      gradient.addColorStop(0, "#b4ebff");
-      gradient.addColorStop(0.5, "#70c9ee");
-      gradient.addColorStop(1, "#28799e");
-      context.fillStyle = gradient;
+      context.fillStyle = "#2e5dd6";
       context.beginPath();
       if (typeof context.roundRect === "function") context.roundRect(x, center - amplitude, barWidth, amplitude * 2, barWidth / 2);
       else context.rect(x, center - amplitude, barWidth, amplitude * 2);
