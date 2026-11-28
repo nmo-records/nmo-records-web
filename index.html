@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2ead6">
-  <script>try { if (localStorage.getItem("nmo-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}</script>
+  <meta name="theme-color" content="#14161c">
+  
   <meta name="description" content="NMO Records: asesoría y seguimiento independiente para lanzamientos musicales.">
   <title>NMO Records</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" type="image/png" href="assets/nmo-records_web2.png">
+  <link rel="icon" type="image/webp" href="assets/nmo-records_favicon.webp" sizes="any">
   <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body data-page="inicio">
+<body data-page="inicio"><div class="scroll-progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="NMO Records, inicio"><img src="assets/nmo-records.svg" alt="NMO Records"></a>
     <button class="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion"><span class="menu-line"></span><span class="menu-line"></span><span class="menu-line"></span></button>
@@ -36,40 +36,47 @@
         <button type="button" role="radio" data-language="pt" lang="pt">Português</button>
         <button type="button" role="radio" data-language="en" lang="en">English</button>
       </div>
-    </div><div class="theme-switcher"><button class="theme-toggle" type="button" aria-label="Color" aria-expanded="false" aria-controls="theme-menu"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span class="theme-current">Light</span><svg class="theme-caret" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg></button><div class="theme-menu" id="theme-menu" role="radiogroup" aria-label="Color" hidden><button type="button" role="radio" data-theme-choice="light">Light</button><button type="button" role="radio" data-theme-choice="dark">Dark</button></div></div>
+    </div>
   </header>
   <main>
     <section class="hero" id="inicio">
-      <div class="hero-image" aria-hidden="true"></div><div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-content" data-reveal>
-        <p class="hero-kicker">¿Vas a lanzar tu primera canción? Te acompañamos.</p>
-        <h1>Tu música.<br><em>Con seguimiento.</em></h1>
-        <p class="intro">Acompañamiento independiente para preparar lanzamientos, orientarte con la distribución y seguir el recorrido de tu música después de publicarla.</p>
-        <a class="button" href="asesoria.html">CONOCE LA ASESORÍA <span>↗</span></a>
+      <svg class="hero-rings" data-reveal viewBox="0 0 640 640" fill="none" aria-hidden="true">
+        <circle pathLength="1" cx="320" cy="320" r="88"/><circle pathLength="1" cx="320" cy="320" r="138"/>
+        <circle pathLength="1" cx="320" cy="320" r="188"/><circle pathLength="1" cx="320" cy="320" r="238"/>
+        <path pathLength="1" d="M320 42c18 23 18 44 0 62s-18 42 0 61 18 42 0 61-18 42 0 61 18 42 0 61-18 42 0 61 18 42 0 61-18 42 0 61"/>
+      </svg>
+      <div class="hero-content">
+        <div class="hero-lockup"><img class="hero-mark" src="assets/nmo-records_icon.webp" alt="NMO Records"><h1>Tu música.<br><em>Con seguimiento.</em></h1></div>
       </div>
     </section>
     <section class="section home-intro" id="sello" data-reveal>
       <div class="section-head"><div><p class="eyebrow">01 — EL SELLO</p><h2>Una guía cercana<br><em>para cada lanzamiento.</em></h2></div><span class="section-note">ASESORÍA · SEGUIMIENTO · DIFUSIÓN</span></div>
       <div class="intro-grid">
-        <p class="large-copy">NMO Records acompaña a artistas independientes antes, durante y después de publicar. Ayudamos a ordenar cada paso y a mantener la atención puesta en el camino de la música.</p>
-        <div class="intro-side"><p>Desde preparar los datos para RouteNote hasta buscar espacios relevantes donde presentar el proyecto, el acompañamiento se adapta a lo que cada lanzamiento necesita.</p><a class="text-link" href="asesoria.html">VER CÓMO FUNCIONA <span>↗</span></a></div>
+        <p class="large-copy">Un lanzamiento no termina al subir la canción.</p>
+        <div class="intro-side"><p>NMO Records acompaña a artistas independientes antes y después de publicar, desde RouteNote hasta la difusión.</p><a class="text-link" href="asesoria.html">ASÍ TE ACOMPAÑAMOS <span>↗</span></a></div>
       </div>
     </section>
     <section class="home-services section">
-      <div class="section-head" data-reveal><div><p class="eyebrow">02 — ACOMPAÑAMIENTO</p><h2>Pasos claros.<br><em>Trato transparente.</em></h2></div><a class="text-link" href="asesoria.html">EXPLORAR ASESORÍA ↗</a></div>
+      <div class="section-head" data-reveal><div><p class="eyebrow">02 — ACOMPAÑAMIENTO</p><h2>Pasos claros.</h2></div></div>
       <div class="service-cards">
-        <article class="service-card" data-reveal><span class="service-number">01 / PREPARAR</span><h3>Dejar listo el lanzamiento</h3><p>Organizamos audio, portada, créditos y la información necesaria para enviar tu música.</p></article>
-        <article class="service-card" data-reveal><span class="service-number">02 / PUBLICAR</span><h3>Orientación con RouteNote</h3><p>Te acompaño al completar el envío con RouteNote Free; tú revisas y apruebas los datos.</p></article>
-        <article class="service-card" data-reveal><span class="service-number">03 / SEGUIR</span><h3>Estar pendiente</h3><p>Revisamos el estado y buscamos foros, blogs y espacios pertinentes para presentar tu proyecto.</p></article>
+        <article class="service-card" data-reveal><button class="service-trigger" type="button" aria-expanded="false" aria-controls="inicio-preparar"><span class="service-number">PREPARAR</span><svg class="step-drawing" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path pathLength="1" d="M16 18h40v36H16zM16 24l20 15 20-15M28 48h16"/></svg></button><div class="service-panel" id="inicio-preparar" aria-hidden="true" inert><div><h3>Dejar todo listo</h3><p>Revisamos el audio, la portada, el nombre artístico, los créditos y los datos del sencillo para que el envío llegue ordenado.</p></div></div></article>
+        <article class="service-card" data-reveal><button class="service-trigger" type="button" aria-expanded="false" aria-controls="inicio-publicar"><span class="service-number">PUBLICAR</span><svg class="step-drawing" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path pathLength="1" d="M36 53V17m-14 14 14-14 14 14M17 51v8h38v-8"/></svg></button><div class="service-panel" id="inicio-publicar" aria-hidden="true" inert><div><h3>Subir con guía</h3><p>Te orientamos durante la carga en RouteNote Free y la selección de tiendas. Tú conservas el acceso a tu cuenta, revisas los datos y apruebas el lanzamiento.</p></div></div></article>
+        <article class="service-card" data-reveal><button class="service-trigger" type="button" aria-expanded="false" aria-controls="inicio-seguir"><span class="service-number">SEGUIR</span><svg class="step-drawing" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path pathLength="1" d="M10 37s10-17 26-17 26 17 26 17-10 17-26 17S10 37 10 37Zm18 0a8 8 0 1 0 16 0 8 8 0 0 0-16 0Z"/></svg></button><div class="service-panel" id="inicio-seguir" aria-hidden="true" inert><div><h3>Seguir su camino</h3><p>Estamos pendientes del estado del lanzamiento y buscamos foros, blogs y comunidades afines donde presentar el proyecto, sin prometer cobertura ni resultados.</p></div></div></article>
       </div>
     </section>
-    <section class="home-artist section" data-reveal>
-      <div class="artist-callout-image"><img src="assets/NIKONI_portrait2_nmoformat.png" alt="Retrato ilustrado de NIKONI"></div>
-      <div class="artist-callout-copy">
-        <p class="eyebrow">ARTISTA #01 · PRIMER PROYECTO</p>
-        <h2>NIKONI</h2>
-        <p>NIKONI es el primer proyecto acompañado por NMO Records. Su sencillo debut, <em>Cuando me miras</em>, abre este recorrido.</p>
-        <a class="button" href="nikoni.html">CONOCER EL PROYECTO <span>↗</span></a>
+    <section class="audience-paths section">
+      <div class="section-head" data-reveal><div><p class="eyebrow">ENTRA POR DONDE TE MUEVE</p><h2>¿Vienes a crear<br><em>o a descubrir?</em></h2></div></div>
+      <div class="audience-grid">
+        <a class="audience-card audience-artist" href="asesoria.html" data-reveal>
+          <img src="assets/artist_image_Reference.jpg" alt="Cielo claro sobre las nubes" loading="lazy">
+          <span class="audience-card-shade"></span><span class="audience-card-copy"><small>PARA ARTISTAS</small><strong>Tu próxima canción<br>empieza aquí.</strong><b>CONOCE LA ASESORÍA ↗</b></span>
+          <svg class="audience-line" viewBox="0 0 100 70" fill="none" aria-hidden="true"><path pathLength="1" d="M6 56c22 0 14-38 33-38s11 38 29 38 15-21 26-21"/></svg>
+        </a>
+        <a class="audience-card audience-fan" href="artistas.html" data-reveal>
+          <img src="assets/test_artist_view.jpeg" alt="NIKONI, artista #01 de NMO Records" loading="lazy">
+          <span class="audience-card-shade"></span><span class="audience-card-copy"><small>PARA FANS</small><strong>Conoce a nuestros<br>artistas.</strong><b>VER ARTISTAS ↗</b></span>
+          <svg class="audience-line" viewBox="0 0 100 70" fill="none" aria-hidden="true"><path pathLength="1" d="M7 40h15l8-16 12 32 12-32 12 32 8-16h20"/></svg>
+        </a>
       </div>
     </section>
     <section class="follow" id="contacto" data-reveal>

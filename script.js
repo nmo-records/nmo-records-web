@@ -3,77 +3,47 @@ document.documentElement.classList.add("js");
 const year = document.querySelector("#year");
 if (year) year.textContent = new Date().getFullYear();
 
+// El trazo superior sigue el avance de lectura sin animar elementos por segundo.
+const scrollProgress = document.querySelector(".scroll-progress");
+const serviceTimeline = document.querySelector(".service-timeline");
+const pinnedHero = document.querySelector('body[data-page="inicio"] .hero');
+const pinnedHeroContent = pinnedHero?.querySelector(".hero-content");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+if (scrollProgress) {
+  let scrollTick = false;
+  const updateScrollProgress = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+    scrollProgress.style.setProperty("--scroll-progress", String(progress));
+    scrollProgress.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+    if (serviceTimeline) {
+      const timelineRect = serviceTimeline.getBoundingClientRect();
+      const viewportMarker = window.innerHeight * 0.62;
+      const timelineProgress = Math.max(0, Math.min(1, (viewportMarker - timelineRect.top) / timelineRect.height));
+      serviceTimeline.style.setProperty("--timeline-progress", String(timelineProgress));
+    }
+    if (pinnedHeroContent && !reducedMotion.matches) {
+      const fadeProgress = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight * 0.82)));
+      pinnedHeroContent.style.setProperty("--hero-fade", String(1 - fadeProgress));
+      pinnedHeroContent.style.setProperty("--hero-lift", String(-42 * fadeProgress) + "px");
+    }
+    scrollTick = false;
+  };
+  const requestScrollUpdate = () => {
+    if (scrollTick) return;
+    scrollTick = true;
+    window.requestAnimationFrame(updateScrollProgress);
+  };
+  window.addEventListener("scroll", requestScrollUpdate, { passive: true });
+  window.addEventListener("resize", requestScrollUpdate, { passive: true });
+  updateScrollProgress();
+}
+
 // El menú solo se expande en pantallas pequeñas y se cierra al elegir una ruta.
 const topbar = document.querySelector(".topbar");
 const menuButton = document.querySelector(".menu");
 const contactLink = document.querySelector(".contact-link");
 if (contactLink && document.querySelector("#contacto")) contactLink.setAttribute("href", "#contacto");
-
-// El tema elegido queda guardado y se comparte entre todas las páginas.
-const themeSwitchers = document.querySelectorAll(".theme-switcher");
-if (themeSwitchers.length) {
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const themeLanguage = () => window.NMOI18n?.ui() || { changeTheme: "Cambiar modo de color", color: "Color", light: "Light", dark: "Dark" };
-  const applyTheme = (theme, save = true) => {
-    const selectedTheme = theme === "dark" ? "dark" : "light";
-    document.documentElement.dataset.theme = selectedTheme;
-    if (save) {
-      try { localStorage.setItem("nmo-theme", selectedTheme); } catch {}
-    }
-    const labels = themeLanguage();
-    document.querySelectorAll(".theme-current").forEach((label) => {
-      label.textContent = selectedTheme === "dark" ? labels.dark : labels.light;
-    });
-    document.querySelectorAll("[data-theme-choice]").forEach((option) => {
-      const checked = option.dataset.themeChoice === selectedTheme;
-      option.setAttribute("aria-checked", String(checked));
-      option.classList.toggle("is-selected", checked);
-    });
-    document.querySelectorAll(".theme-toggle").forEach((toggle) => {
-      toggle.setAttribute("aria-label", labels.changeTheme);
-    });
-    document.querySelectorAll(".theme-menu").forEach((menu) => {
-      menu.setAttribute("aria-label", labels.color);
-    });
-    if (themeMeta) themeMeta.content = selectedTheme === "dark" ? "#191a19" : "#f2ead6";
-  };
-
-  themeSwitchers.forEach((switcher) => {
-    const toggle = switcher.querySelector(".theme-toggle");
-    const menu = switcher.querySelector(".theme-menu");
-    let closeTimer;
-    const closeMenu = () => {
-      switcher.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
-      menu.classList.remove("is-visible");
-      clearTimeout(closeTimer);
-      closeTimer = setTimeout(() => { menu.hidden = true; }, 220);
-    };
-    toggle.addEventListener("click", () => {
-      if (toggle.getAttribute("aria-expanded") === "true") { closeMenu(); return; }
-      clearTimeout(closeTimer);
-      menu.hidden = false;
-      requestAnimationFrame(() => menu.classList.add("is-visible"));
-      switcher.classList.add("is-open");
-      toggle.setAttribute("aria-expanded", "true");
-    });
-    menu.querySelectorAll("[data-theme-choice]").forEach((option) => {
-      option.addEventListener("click", () => {
-        applyTheme(option.dataset.themeChoice);
-        closeMenu();
-      });
-    });
-    document.addEventListener("click", (event) => {
-      if (!switcher.contains(event.target) && !menu.hidden) closeMenu();
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !menu.hidden) { closeMenu(); toggle.focus(); }
-    });
-  });
-
-  applyTheme(document.documentElement.dataset.theme, false);
-  window.addEventListener("nmo:languagechange", () => applyTheme(document.documentElement.dataset.theme, false));
-}
 
 if (topbar && menuButton) {
   const menuLabel = (open) => {
@@ -109,6 +79,24 @@ if (topbar && menuButton) {
   window.addEventListener("nmo:languagechange", syncMenuLabel);
 }
 
+// Los tres pasos de Inicio se abren bajo demanda, sin cargar texto de más en la vista.
+document.querySelectorAll(".service-trigger").forEach((trigger) => {
+  trigger.addEventListener("click", () => {
+    const panel = document.getElementById(trigger.getAttribute("aria-controls"));
+    const open = trigger.getAttribute("aria-expanded") !== "true";
+    document.querySelectorAll(".service-trigger").forEach((other) => {
+      const otherPanel = document.getElementById(other.getAttribute("aria-controls"));
+      const selected = other === trigger && open;
+      other.setAttribute("aria-expanded", String(selected));
+      other.closest(".service-card")?.classList.toggle("is-open", selected);
+      if (otherPanel) {
+        otherPanel.setAttribute("aria-hidden", String(!selected));
+        otherPanel.inert = !selected;
+      }
+    });
+  });
+});
+
 // Revela cada bloque al entrar en pantalla una sola vez; sin bucles de scroll.
 const revealItems = document.querySelectorAll("[data-reveal]");
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -131,12 +119,9 @@ if (player) {
   const audio = player.querySelector("#cancion");
   const playButton = player.querySelector("#reproducir");
   const seekBar = player.querySelector("#avance");
-  const volumeBar = player.querySelector("#volumen");
   const currentTime = player.querySelector("#tiempo-actual");
   const duration = player.querySelector("#duracion");
   const status = player.querySelector("#estado-audio");
-  const muteButton = player.querySelector("#silencio");
-  const likeButton = player.querySelector(".like-button");
   const canvas = player.querySelector("#visualizador");
   const context = canvas.getContext("2d");
   const playerLabels = () => window.NMOI18n?.ui() || { playing:"SONANDO AHORA", ready:"LISTO PARA ESCUCHAR", play:"Reproducir canción", pause:"Pausar canción", mute:"Silenciar audio", unmute:"Activar sonido", like:"Marcar canción como favorita", unlike:"Quitar de favoritos", failed:"NO SE PUDO ABRIR EL AUDIO", error:"NO SE PUDO CARGAR EL AUDIO" };
@@ -162,11 +147,12 @@ if (player) {
     }
     context.setTransform(scale, 0, 0, scale, 0, 0);
     context.clearRect(0, 0, width, height);
-    const count = Math.max(24, Math.min(64, Math.floor(width / 8)));
+    const count = Math.max(22, Math.min(48, Math.floor(width / 10)));
     const gap = 3;
     const barWidth = (width - gap * (count - 1)) / count;
     const center = height / 2;
     const playing = !audio.paused;
+    const waveColor = getComputedStyle(player).getPropertyValue("--blue").trim() || "#83d8f2";
 
     for (let index = 0; index < count; index += 1) {
       const sample = analyser && frequencyData && playing
@@ -174,7 +160,7 @@ if (player) {
         : 0.12 + Math.abs(Math.sin(index * 0.42)) * 0.2;
       const amplitude = playing ? 5 + sample * height * 0.42 : 5 + sample * 25;
       const x = index * (barWidth + gap);
-      context.fillStyle = "#2e5dd6";
+      context.fillStyle = waveColor;
       context.beginPath();
       if (typeof context.roundRect === "function") context.roundRect(x, center - amplitude, barWidth, amplitude * 2, barWidth / 2);
       else context.rect(x, center - amplitude, barWidth, amplitude * 2);
@@ -260,29 +246,9 @@ if (player) {
   seekBar.addEventListener("input", () => {
     if (Number.isFinite(audio.duration)) audio.currentTime = (Number(seekBar.value) / 1000) * audio.duration;
   });
-  player.querySelector("#retroceder").addEventListener("click", () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
-  player.querySelector("#adelantar").addEventListener("click", () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); });
-
-  audio.volume = Number(volumeBar.value);
-  volumeBar.addEventListener("input", () => {
-    audio.volume = Number(volumeBar.value);
-    audio.muted = audio.volume === 0;
-    muteButton.classList.toggle("is-muted", audio.muted);
-    muteButton.setAttribute("aria-label", audio.muted ? playerLabels().unmute : playerLabels().mute);
-  });
-  muteButton.addEventListener("click", () => {
-    audio.muted = !audio.muted;
-    muteButton.classList.toggle("is-muted", audio.muted);
-    muteButton.setAttribute("aria-label", audio.muted ? playerLabels().unmute : playerLabels().mute);
-  });
-  likeButton.addEventListener("click", () => {
-    const liked = likeButton.classList.toggle("is-liked");
-    likeButton.setAttribute("aria-label", liked ? playerLabels().unlike : playerLabels().like);
-  });
+  audio.volume = 0.8;
   window.addEventListener("nmo:languagechange", () => {
     updatePlayingState();
-    muteButton.setAttribute("aria-label", audio.muted ? playerLabels().unmute : playerLabels().mute);
-    likeButton.setAttribute("aria-label", likeButton.classList.contains("is-liked") ? playerLabels().unlike : playerLabels().like);
   });
   window.addEventListener("resize", drawWaveform, { passive: true });
   drawWaveform();
