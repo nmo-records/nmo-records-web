@@ -2020,7 +2020,7 @@ button, a { touch-action: manipulation; }
 html, body { background: var(--bg); color: var(--ink); }
 body { background-image: radial-gradient(rgba(131,216,242,.09) 1px, transparent 1px); background-size: 22px 22px; }
 .topbar { background: rgba(17,19,25,.88); border-color: var(--line); }
-.topbar nav { background: var(--panel); border-color: var(--line); }
+.topbar nav { border-color: var(--line); }
 footer { border-color: var(--line); }
 footer .brand img, .brand img, .footer-social-links img { filter: brightness(0) invert(1); }
 .social-links .social-icon img { filter: brightness(0) invert(1); }
@@ -2285,3 +2285,14 @@ footer .brand img, .brand img, .footer-social-links img { filter: brightness(0) 
 }
 @media (max-width:420px) { .follow h2 { font-size:clamp(44px,11vw,58px); } }
 @media (prefers-reduced-motion:reduce) { .artists-hero-wave path { stroke-dashoffset:0; transition:none; } }
+
+/* Firma gráfica de cada artista en los títulos y el catálogo. */
+.artist-signature-heading { display:flex; align-items:center; margin:0 0 22px; line-height:0; }
+.artist-signature { display:block; width:min(100%,500px); height:auto; max-height:none; object-fit:contain; object-position:left center; image-rendering:auto; }
+.roster-info .artist-signature-heading { margin:0 0 18px; }
+.roster-info .artist-signature { width:min(100%,280px); }
+html[data-theme="light"] .artist-signature { filter:brightness(0); }
+@media (max-width:760px) {
+  .artist-page-hero .artist-signature { width:min(100%,440px); }
+  .roster-info .artist-signature { width:min(100%,250px); }
+}
