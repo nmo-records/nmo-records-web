@@ -2764,3 +2764,13 @@ footer.site-footer{
   .hero{background-image:linear-gradient(0deg,rgba(12,13,14,.98) 0%,rgba(12,13,14,.78) 40%,rgba(12,13,14,.12) 100%),url("assets/image1_nmoweb.jpg")!important;background-position:center center!important}
   .hero-content{grid-column:1;grid-row:1;width:100%;max-width:none;align-self:center;padding:20px 8px 35px}
 }
+
+/* En móvil, el hero vuelve al flujo normal para que no tape el contenido siguiente. */
+@media(max-width:760px){
+  body[data-page="inicio"] main > .hero{position:relative!important;top:auto;z-index:0;min-height:clamp(540px,130vw,720px)}
+  body[data-page="inicio"] main > .hero .hero-content{opacity:1!important;transform:none!important;will-change:auto!important}
+}
+
+/* El sobre del correo también debe oscurecerse al pasar el cursor o enfocar. */
+.social-links a[href^="mailto:"]:hover .social-icon svg,
+.social-links a[href^="mailto:"]:focus-visible .social-icon svg{stroke:#111!important}

@@ -9,6 +9,7 @@ const serviceTimeline = document.querySelector(".service-timeline");
 const pinnedHero = document.querySelector('body[data-page="inicio"] .hero');
 const pinnedHeroContent = pinnedHero?.querySelector(".hero-content");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const mobileViewport = window.matchMedia("(max-width: 760px)");
 if (scrollProgress) {
   let scrollTick = false;
   const updateScrollProgress = () => {
@@ -22,10 +23,13 @@ if (scrollProgress) {
       const timelineProgress = Math.max(0, Math.min(1, (viewportMarker - timelineRect.top) / timelineRect.height));
       serviceTimeline.style.setProperty("--timeline-progress", String(timelineProgress));
     }
-    if (pinnedHeroContent && !reducedMotion.matches) {
+    if (pinnedHeroContent && !reducedMotion.matches && !mobileViewport.matches) {
       const fadeProgress = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight * 0.82)));
       pinnedHeroContent.style.setProperty("--hero-fade", String(1 - fadeProgress));
       pinnedHeroContent.style.setProperty("--hero-lift", String(-42 * fadeProgress) + "px");
+    } else if (pinnedHeroContent) {
+      pinnedHeroContent.style.removeProperty("--hero-fade");
+      pinnedHeroContent.style.removeProperty("--hero-lift");
     }
     scrollTick = false;
   };
