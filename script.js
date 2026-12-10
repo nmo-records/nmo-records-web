@@ -80,20 +80,39 @@ if (topbar && menuButton) {
 }
 
 // Los tres pasos de Inicio se abren bajo demanda, sin cargar texto de más en la vista.
-document.querySelectorAll(".service-trigger").forEach((trigger) => {
+const serviceTriggers = [...document.querySelectorAll(".service-trigger")];
+const hoverCards = window.matchMedia("(hover: hover) and (pointer: fine)");
+function setServiceCard(trigger, open) {
+  serviceTriggers.forEach((other) => {
+    const selected = other === trigger && open;
+    const panel = document.getElementById(other.getAttribute("aria-controls"));
+    other.setAttribute("aria-expanded", String(selected));
+    other.closest(".service-card")?.classList.toggle("is-open", selected);
+    if (panel) {
+      panel.setAttribute("aria-hidden", String(!selected));
+      panel.inert = !selected;
+    }
+  });
+}
+serviceTriggers.forEach((trigger) => {
+  const card = trigger.closest(".service-card");
+  card?.addEventListener("pointerenter", (event) => {
+    if (hoverCards.matches && event.pointerType === "mouse") setServiceCard(trigger, true);
+  });
+  card?.addEventListener("pointerleave", (event) => {
+    if (hoverCards.matches && event.pointerType === "mouse") {
+      if (card.contains(document.activeElement) && !trigger.matches(":focus-visible")) trigger.blur();
+      if (!trigger.matches(":focus-visible")) setServiceCard(trigger, false);
+    }
+  });
+  card?.addEventListener("focusin", () => {
+    if (hoverCards.matches && trigger.matches(":focus-visible")) setServiceCard(trigger, true);
+  });
+  card?.addEventListener("focusout", (event) => {
+    if (!card.contains(event.relatedTarget) && !card.matches(":hover")) setServiceCard(trigger, false);
+  });
   trigger.addEventListener("click", () => {
-    const panel = document.getElementById(trigger.getAttribute("aria-controls"));
-    const open = trigger.getAttribute("aria-expanded") !== "true";
-    document.querySelectorAll(".service-trigger").forEach((other) => {
-      const otherPanel = document.getElementById(other.getAttribute("aria-controls"));
-      const selected = other === trigger && open;
-      other.setAttribute("aria-expanded", String(selected));
-      other.closest(".service-card")?.classList.toggle("is-open", selected);
-      if (otherPanel) {
-        otherPanel.setAttribute("aria-hidden", String(!selected));
-        otherPanel.inert = !selected;
-      }
-    });
+    if (!hoverCards.matches) setServiceCard(trigger, trigger.getAttribute("aria-expanded") !== "true");
   });
 });
 
