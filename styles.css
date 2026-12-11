@@ -2765,8 +2765,8 @@ footer.site-footer{
   .hero-content{grid-column:1;grid-row:1;width:100%;max-width:none;align-self:center;padding:20px 8px 35px}
 }
 
-/* En móvil, el hero vuelve al flujo normal para que no tape el contenido siguiente. */
-@media(max-width:760px){
+/* En tablet y móvil, el hero vuelve al flujo normal para que no tape el contenido siguiente. */
+@media(max-width:1100px){
   body[data-page="inicio"] main > .hero{position:relative!important;top:auto;z-index:0;min-height:clamp(540px,130vw,720px)}
   body[data-page="inicio"] main > .hero .hero-content{opacity:1!important;transform:none!important;will-change:auto!important}
 }

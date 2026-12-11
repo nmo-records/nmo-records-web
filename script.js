@@ -9,7 +9,7 @@ const serviceTimeline = document.querySelector(".service-timeline");
 const pinnedHero = document.querySelector('body[data-page="inicio"] .hero');
 const pinnedHeroContent = pinnedHero?.querySelector(".hero-content");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const mobileViewport = window.matchMedia("(max-width: 760px)");
+const mobileViewport = window.matchMedia("(max-width: 1100px)");
 if (scrollProgress) {
   let scrollTick = false;
   const updateScrollProgress = () => {
