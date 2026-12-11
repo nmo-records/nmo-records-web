@@ -2588,7 +2588,7 @@ footer.site-footer{
   .timeline-content p{font-size:12px}
   .release-help .help-grid{grid-template-columns:1fr;gap:22px}
   .artists-page-hero{min-height:440px;margin-top:10px;padding:70px 26px;border-radius:22px}
-  .artists-hero-image{background-position:62% 22%;background-image:linear-gradient(90deg,rgba(12,13,14,.94),rgba(12,13,14,.48) 78%,rgba(12,13,14,.15)),url("assets/NIKONI_portrait2_nmoformat.png")}
+  .artists-hero-image{background-position:62% 22%;background-image:linear-gradient(90deg,rgba(12,13,14,.94),rgba(12,13,14,.48) 78%,rgba(12,13,14,.15)),url("assets/image-artist_nmoweb.jpg")}
   .artists-page-hero h1{font-size:clamp(48px,11vw,76px)}
   .legal-page{width:calc(100% - 28px);margin:22px auto 60px;padding:27px 21px;border-radius:19px}
   footer.site-footer{padding:0 22px}
